@@ -1,6 +1,6 @@
 ---
 name: tells-detector
-description: Reference for what scripts/check-copy's AI-tell rules actually flag and why — banned vocabulary, negation formulas, hedge stacks, copula avoidance, em-dash and rule-of-three density. Read this to understand a `tells/*` violation before revising against it, not to hand-grade a draft in place of running the script.
+description: Reference for what scripts/check-copy's AI-tell rules actually flag and why — banned vocabulary, negation formulas, hedge stacks, copula avoidance, em-dash and rule-of-three density, and marketing-copy constructions (absence lists, brand tags, staccato fragments, hook openers, personified software). Read this to understand a `tells/*` violation before revising against it, not to hand-grade a draft in place of running the script.
 ---
 
 # Tells Detector
@@ -37,7 +37,9 @@ only past a per-document density threshold.
   non-commitments, often traceable to RLHF training pressure toward
   inoffensive, non-committal text.
 - **`tells/negation-formula`** — "it's not just X, it's Y" and its
-  variants. State the positive claim directly instead of setting up a
+  variants: "It's not a wallet, it's an identity layer.", "Not a
+  platform, but a protocol.", "Built for agents, not humans." A bare
+  "not just a X" with the payoff left implied is a warning. State the positive claim directly instead of setting up a
   contrast that adds no information.
 - **`tells/emphatic-fragment`** — a short standalone sentence built
   from absolute vocabulary ("Nothing else is left behind.", "Every
@@ -63,6 +65,63 @@ only past a per-document density threshold.
   instead of sentence case. A formatting-convention tell, not a
   content one, but a strong signal on its own when combined with
   others.
+
+## Marketing-copy constructions
+
+Shapes that LLM-written product copy reaches for far more often than
+human copy does. Rules marked *(warning)* are constructions a human also
+writes on purpose. They show up in the report but don't fail the gate.
+Everything else is an error.
+
+- **`tells/negation-stack`**: the product defined by what it lacks. "no
+  server, no domain and no open port", "No setup. No config.", "No
+  wallet required." Say what the reader gets.
+- **`tells/negative-tail`** *(warning)*: a negative qualifier tacked on
+  after a comma ("…, without any setup").
+- **`tells/negative-reassurance`**: "so you don't have to" (error);
+  "you don't need…" / "there's no need" (warning).
+- **`tells/brand-tag`**: a verbless label with a brand added after a
+  comma ("Your first agent node, with TOON") and "…, powered by X"
+  (errors); "your first/own/next X" labels (warning).
+- **`tells/participle-caveat`**: a limitation buried in a trailing
+  participle ("…, shown on devnet"). State it as its own sentence.
+- **`tells/explanatory-tail`** *(warning)*: ", meaning / allowing /
+  enabling / ensuring…" in place of a second sentence with a subject.
+- **`tells/aphorism`**: "Whoever pays sends one packet." and "X is the
+  future/foundation/key of Y." Pseudo-laws standing in for an
+  explanation.
+- **`tells/staccato-fragments`**: three 1–3 word fragments in a row
+  ("Pay. Verify. Run.") or a sentence that is only a triple ("Fast,
+  simple and secure.").
+- **`tells/payoff-line`**: "that's it", "just works", "simple as
+  that", "all it takes", "out of the box". Show the steps instead.
+- **`tells/colon-reveal`**: "The result: …", "The catch: …".
+- **`tells/hook-opener`**: "Meet", "Introducing", "Ready to", "Tired
+  of", and a rhetorical question answered by the brand (errors);
+  "Imagine" / "What if" openers (warning).
+- **`tells/mechanism-skip`**: "makes sure each…", "ensures every…",
+  "handles everything". The outcome named, the mechanism skipped.
+- **`tells/personified-code`**: software given perception or wants
+  ("before your code sees it", "your app doesn't care") (error);
+  "…does it for you" framing (warning).
+- **`tells/vague-locus`**: "where it already lives" in place of a real
+  place.
+- **`tells/time-to-value`** *(warning)*: "in a single command", "in 5
+  minutes". Keep it only if it's measured and true.
+- **`tells/zero-claim`**: "zero config", "zero friction".
+- **`tells/universal-claim`**: "anything, anywhere", "wherever you
+  want", "…and more", "everything your X needs".
+- **`tells/marketing-formula`** *(warning)*: "the future of", "the power
+  of", "built/designed for", "aims to", "lets you", "so you can", "which
+  means", "Whether X or Y, …". Each is fine once. A page full of them is
+  a template.
+- **`tells/ellipsis`** *(warning)*: "And the best part..."
+
+The banned-word list also covers marketing hype (effortless,
+frictionless, ultimate, unparalleled, game-changing, next-gen,
+supercharge, reimagine), and the banned-phrase list adds "a new way to",
+"everything you need", "a new era of", "handles everything" and "on your
+behalf".
 
 ## When a violation looks wrong
 
