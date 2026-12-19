@@ -18,7 +18,7 @@ test('regression: an over-limit, hashtag-stuffed, bait-filled post passes prose 
 
 I talked to a lot of founders this year and the pattern was clear. They build features nobody asked for, they ignore their existing users, and they chase competitors instead of customers.
 
-If you want to win, listen to your users. Simple as that.
+If you want to win, listen to your users.
 
 RT if you agree. Follow me for more startup insights.
 
@@ -115,9 +115,9 @@ test('an ad with real fields, a number, and a call to action passes', async () =
 
 ## Primary text
 
-We audited 212 landing pages last quarter. The ones that converted shared one trait: the price sat above the fold, not below it.
+We audited 212 landing pages last quarter. The ones that converted shared one trait: the price sat above the fold.
 
-Sarah moved one button and watched her clickthrough go from 3% to 11% in nine days. No redesign. No new copy.
+Sarah moved one button and watched her clickthrough go from 3% to 11% in nine days without a redesign or new copy.
 
 Get the 4-point checklist we used.
 
@@ -187,7 +187,7 @@ Last quarter we audited 212 landing pages for 14 clients.
 
 The pages that converted shared one trait. The price sat above the fold.
 
-Sarah runs a 3-person agency in Leeds. She moved one button on her main lander. Her clickthrough went from 3% to 11% in nine days. No redesign, no new copy, no extra spend.
+Sarah runs a 3-person agency in Leeds. She moved one button on her main lander. Her clickthrough went from 3% to 11% in nine days. She changed nothing else and spent nothing extra.
 
 "I thought we had a traffic problem," she told us. "We had a layout problem."
 
