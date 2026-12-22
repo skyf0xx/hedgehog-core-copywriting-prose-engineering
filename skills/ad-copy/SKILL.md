@@ -16,14 +16,6 @@ format, and this skill explains what it checks and why. Invoke it as:
 node scripts/check-copy/index.mjs <file> --format ad
 ```
 
-The universal contracts (`tells-detector`'s `tells/*` rules and
-`prose-quality`'s `prose/*` rules) always run underneath. The ad module
-only ever adds to them. No copy type is licensed to sound more like an
-LLM because of where it ships, so an ad still has to clear the same
-banned-vocabulary and readability bar as an essay. Never substitute a
-manual read of this list for actually running the script; the whole
-point of this core is that the check is mechanical.
-
 ## The input shape the gate expects
 
 A draft names its fields as markdown sections:
@@ -49,34 +41,28 @@ has any sections, though, one of them has to be primary text.
 ## What the gate checks
 
 - **`format/missing-field`** (error). The draft has sections but none
-  of them is primary text. Primary text carries the sell; a headline
-  and description with nothing above the creative is not an ad.
+  of them is primary text, the field that carries the sell.
 - **`format/primary-text-length`** (error). Primary text over Meta's
-  2200-character maximum. The platform rejects past this, so it is a
-  hard defect rather than a style opinion.
+  2200-character maximum (the platform rejects past it).
 - **`format/weak-hook`** (warning). Primary text runs past the
   125-character "See more" fold mid-thought. The rule only fires when
   the visible slice fails to end cleanly: it passes if the first 125
   characters close on `.`, `!`, `?`, or `:`, or if a line break falls
-  inside them. A hook cut off mid-sentence with no open loop shows the
-  reader a truncated fragment, and the reader scrolls.
+  inside them.
 - **`format/missing-cta`** (error). No call to action in the primary
   text. The check looks for an imperative verb (click, tap, get, grab,
   start, try, book, claim, download, watch, see, join, order, shop,
   learn), or a friction-reducing offer word in the description (free,
-  no credit card, instant). An ad with neither is a post.
+  no credit card, instant).
 - **`format/headline-length`** fires twice over. Past Meta's
-  40-character maximum it is an **error**, because the platform rejects
-  the ad. Past 27 characters it is a **warning**, because mobile
-  truncates around there and the tail goes unread. Display truncation
-  is a tradeoff a writer can knowingly accept; platform rejection is
-  not.
+  40-character maximum it is an **error** (platform rejection). Past 27
+  characters it is a **warning** (mobile truncation, a tradeoff a writer
+  can accept).
 - **`format/weak-headline`** (error). The headline is a button label
   rather than a second hook. The list is exact: "learn more", "click
   here", "check this out", "find out more", "read more", "see more",
   "shop now", "sign up", "get started", "discover more", "act now".
-  Meta already renders a CTA button; spending the headline slot
-  repeating it throws away the ad's second-best piece of real estate.
+  Meta already renders a CTA button; the headline is the second hook.
 - **`format/description-length`** (error). Description over Meta's
   30-character maximum. Platform rejection again.
 - **`format/unqualified-claim`** (error, one per match). Guaranteed
@@ -84,20 +70,14 @@ has any sections, though, one of them has to be primary text.
   promises ("100% risk-free", "completely guaranteed"), "zero risk",
   "results are typical", make-money-fast, get-rich-quick, "no effort
   required", cure claims ("cures your"), and specific weight-loss
-  claims ("lose 30 lbs"). These are errors rather than warnings for a
-  blunt commercial reason: ad networks suspend accounts over them. A
-  rejected ad costs an afternoon. A suspended ad account costs the
-  channel, and Meta's appeal process is slow and frequently
-  unsuccessful. The fix is to qualify the claim (name the study, name
-  the timeframe, name the person it happened to) or cut it. This check
-  runs across the whole draft, including the headline and the
-  description.
+  claims ("lose 30 lbs"). They are errors because ad networks suspend
+  accounts over them, and Meta's appeal process is slow. Qualify the
+  claim (name the study, the timeframe, the person) or cut it. The check
+  runs across the whole draft, headline and description included.
 - **`format/missing-proof`** (warning). Primary text over 200
   characters with no digit anywhere in it and no attribution verb
   (said, says, told, according to). A number, a named source, or a
-  timeframe all satisfy it. Past 200 characters the ad has stopped
-  being a hook and started making an argument, and an argument with no
-  proof reads as an assertion.
+  timeframe satisfies it.
 
 ## The three fields and what each one does
 
@@ -141,14 +121,11 @@ already engaged.
 [CTA: name the next step.]
 ```
 
-The gate's `format/weak-hook` warning encodes the failure mode. A
-sentence sliced through its middle at character 125 gives the reader a
-fragment with no reason to expand. Two ways to satisfy it: end a
-sentence before the fold, or put a line break inside the first 125
-characters so the visible portion reads as a deliberate unit. Line
-breaks also buy white space in feed, which helps readability on a
-phone. One or two emoji can break the visual pattern; more than that
-reads as noise.
+A sentence sliced through its middle at character 125 gives the reader
+a fragment with no reason to expand. Satisfy `format/weak-hook` by
+ending a sentence before the fold or putting a line break inside the
+first 125 characters. Line breaks also buy white space on a phone. One
+or two emoji can break the visual pattern; more reads as noise.
 
 ## Schwartz's five levels of awareness
 
@@ -184,9 +161,8 @@ the obvious next move.
 
 > "Tap below to see how ____ works for ____."
 
-Note that the CTA is what satisfies `format/missing-cta`. Write it as
-a benefit the reader gets by clicking, and use an imperative verb so
-the gate can see it.
+Write the CTA as a benefit the reader gets by clicking, with an
+imperative verb so `format/missing-cta` can see it.
 
 ## Proof, credibility, and the "So what?" chain
 
@@ -201,9 +177,8 @@ to be compressed. What counts:
 - **Visual proof.** Before and after, screenshots, a demo.
 - **Social proof.** User counts, review ratings, waitlist numbers.
 
-`format/missing-proof` is a crude proxy for all of this: it only looks
-for a digit or an attribution verb in primary text over 200 characters.
-Passing that check is not the same as having proof. It is the floor.
+`format/missing-proof` is a crude proxy: passing it is the floor, not
+proof.
 
 The **"So what?" chain** converts a feature into the line the ad
 actually runs. Ask "so what?" until you hit something emotional or
@@ -253,24 +228,15 @@ wins becomes the new control.
 
 ## Voice and anti-patterns
 
-The universal contracts already ban the AI vocabulary, so read
-`tells-detector` for that list. The ad-specific additions:
-
 **Ad clichés to cut.** "Click the link in my bio", "you won't
 believe", "take your X to the next level", "are you ready to".
 
 **Hedging verbs.** Clayton Makepeace's rule: can, could, should, might,
-may, ought to. Say what the product will do. Stacking two of them fires
-`tells/hedge-stack` as an error anyway.
+may, ought to. Say what the product will do.
 
-**Structural tells.** Every sentence the same length, every bullet
-opening the same way, grammar so clean it reads as written rather than
-spoken, and too many headings for the length. `prose/low-burstiness`
-catches the first of these mechanically.
-
-**Readability.** Aim low. Short sentences, plain words. The universal
-contract's grade ceiling is 10; good ad copy usually lands well under
-it.
+**Structural tells.** Every bullet opening the same way, grammar so
+clean it reads as written rather than spoken, and too many headings for
+the length.
 
 Read the ad aloud before delivering it. Makepeace's tingle factor: the
 chain from the first line to the click breaks wherever the reader gets
@@ -289,25 +255,18 @@ Last pass before delivery, checking things the gate cannot see:
 
 ## When a violation looks wrong
 
-The length rules and `format/weak-headline` are close to
-unarguable, since they encode what the platform does. The judgment
-calls sit elsewhere.
+The length rules and `format/weak-headline` encode what the platform
+does and are close to unarguable.
 
-`format/missing-cta` matches on a verb list, so an ad whose call to
-action is phrased without one of those verbs ("Your seat is waiting")
-will fire it. That is usually the rule being right: an ad that never
-names the next step in plain words is asking the reader to infer it.
+`format/missing-cta` matches a verb list, so "Your seat is waiting"
+fires it. That is usually the rule being right: an ad that never names
+the next step in plain words asks the reader to infer it.
 
 `format/unqualified-claim` fires on a substantiated claim as readily as
-on a made-up one, because the regex cannot see your evidence. A real
-clinical result still gets flagged, and it still needs qualifying
-before it ships, so the fix is to add the qualification rather than to
-argue with the flag.
+on a made-up one, because the regex cannot see evidence. A real clinical
+result still needs the qualification added before it ships.
 
-Where a flag genuinely does not fit the brief (a B2B ad in a register
-that the general-audience reading-ease floor penalizes, or a regulated
-category whose required disclaimer language trips a prose rule), that
-is a signal the brief's register does not match this core's default
-contract. Raise it to the user per `hedgehog-copywriting-loop`'s rule
-on extending the contract, rather than working around the flag
-silently.
+A flag that does not fit the brief (a B2B register the reading-ease
+floor penalizes, a regulated category whose required disclaimer trips a
+prose rule) signals a register mismatch with the default contract.
+Raise it to the user.

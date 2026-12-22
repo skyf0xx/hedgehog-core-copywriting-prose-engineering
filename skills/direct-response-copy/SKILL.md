@@ -10,13 +10,8 @@ description: Reference for what scripts/check-copy's long-form direct-response f
 > used under CC BY 4.0.
 
 `scripts/check-copy/rules/formats/direct-response.mjs` is the actual
-gate for this format. This skill explains what it checks, why each
-check exists, and what craft produces copy that clears it on the first
-pass instead of the fourth. Reading this list is never a substitute for
-running the script. A sales page ships because the process exited 0.
-An agent reading it back to itself and liking it is a different thing.
-
-Invoke the gate on this format with:
+gate for this format. This skill explains what it checks, why, and what
+craft clears it on the first pass:
 
 ```
 node scripts/check-copy/index.mjs <file> --format direct-response
@@ -32,8 +27,7 @@ rather than sustained persuasion, belongs to `landing-page-copy` and its
 `--format landing-page` contract. Meta ad copy, where character caps and
 platform policy do most of the enforcing, belongs to `ad-copy` and
 `--format ad`. A single post on X belongs to `tweet-copy`. Pick the
-format that matches where the copy ships, because each module checks a
-different thing.
+format that matches where the copy ships.
 
 ## What the gate checks
 
@@ -44,19 +38,12 @@ specific claim, and asking for the action.
 - **`format/missing-cta`** (error). No call-to-action verb appears
   anywhere in the body. The pattern looks for the verbs that actually
   ask: click, tap, call, order, buy, get, grab, start, try, book, claim,
-  download, join, subscribe, reply, register, reserve. Direct response
-  is *defined* by asking for a specific action; copy that describes an
-  offer and then trails off is brand copy wearing a sales page's
-  clothes. Name the action.
+  download, join, subscribe, reply, register, reserve. Name the action.
 - **`format/missing-specificity`** (error). Copy running over 100 words
   with no number anywhere in it: no price, no timeframe, no result, no
-  count. This is an error rather than a warning because specificity *is*
-  the discipline. Every other rule in this module can be argued against
-  from some register or another, but unquantified copy has no mechanism
-  by which it could persuade. "Cleans almost all bacteria" and "cleans
-  99.6% of bacteria" are the same claim; only one of them is believed.
-  A page with zero numbers is asserting things it never grounds, and no
-  amount of rhythm fixes that. Warning severity would let it ship.
+  count. This is an error because specificity is the discipline. "Cleans
+  almost all bacteria" and "cleans 99.6% of bacteria" are the same
+  claim; only one of them is believed.
 - **`format/vague-benefit`** (error). Nine phrases that occupy the slot
   where a concrete outcome belongs. Four are self-flattery with no
   referent: `best-in-class`, `world-class`, `state-of-the-art`,
@@ -64,52 +51,27 @@ specific claim, and asking for the action.
   `businesses of all sizes`, `achieve your goals`. Three are stock
   aspiration filler: the "next level" escalator, the "potential" one
   about to be released, and the "new heights" one about to be reached.
-  The module's `VAGUE_BENEFITS` array carries the exact patterns; read
-  it there rather than trusting this paraphrase. Each fires per
-  occurrence with a sentence-grain excerpt. These are not weak words to
-  be strengthened. They are placeholders that were never filled in, and
-  the fix is always the same shape: put the concrete outcome and the
-  number behind it into the slot.
+  The module's `VAGUE_BENEFITS` array carries the exact patterns; read it
+  there. They are placeholders that were never filled in: put the
+  concrete outcome and its number into the slot.
 - **`format/missing-proof`** (warning). Copy over 150 words with no
   testimonial, named source, quoted result, or cited study. The check
   looks for attribution verbs (said, says, told, according to), the
   words study, survey, customers, clients, users, or any quoted run of
-  20 or more characters. Proof carries the middle of long-form copy.
-  A specific claim with nothing behind it is still just a claim, and
-  past a certain length the reader has had time to notice. This is a
-  warning because a genuinely short offer email can be honest without a
-  testimonial block; weigh it against the brief rather than padding a
-  quote in to silence it.
-- **`format/unqualified-claim`** (error). The shared claims list, run
-  on this format because the legal exposure here is real. It fires on
-  guaranteed outcomes ("guaranteed you'll", "guarantee to"), absolute
-  risk-free promises ("100% risk-free", "completely guaranteed"),
-  "zero risk", results presented as typical, make-money-fast,
-  get-rich-quick, no-effort-required framings, cure claims ("cures
-  your", "cures any"), and specific weight-loss claims ("lose 30 lbs").
-  Ad networks suspend accounts over these and regulators fine over
-  them. Qualify the claim or cut it. Note that this same list runs on
-  `--format ad`, so a claim that fails here fails there too.
+  20 or more characters. This is a warning because a short offer email can be honest without
+  a testimonial block; weigh it against the brief rather than padding a
+  quote in.
+- **`format/unqualified-claim`** (error). The shared claims list
+  (`ad-copy` lists its patterns), run here because regulators fine over
+  these claims. Qualify the claim or cut it.
 
-## What this module deliberately does not do
+## Rhythm devices and the universal contracts
 
-The universal contracts always run. `tells-detector` and
-`prose-quality` fire on direct-response copy exactly as they fire on
-everything else, and this module never relaxes them. No copy type is
-licensed to sound more like an LLM because of where it ships.
-
-That matters here more than in the other formats, because direct
-response legitimately uses devices that look like defects from a
-distance. Short punchy fragments are a rhythm tool in this tradition.
-So are repeated openers across consecutive lines. Sentence-length
-variance runs wide on purpose. The module's answer is not to loosen
-`prose/*` for this format, but to add the two checks those rules cannot
-make: whether the copy is concrete, and whether it closes.
-
-So when a genuine rhythm device trips a universal rule, that is raised
-to the user, per the closing section below. It is never silently worked
-around, and it is never used as a reason to reword until one regex
-stops matching while the underlying prose stays the same.
+Direct response legitimately uses devices that look like defects from a
+distance: punchy fragments, repeated openers across consecutive lines,
+wide sentence-length variance. The module does not loosen `prose/*` for
+them; when one trips a universal rule, raise it to the user, as the
+closing section describes.
 
 ## The core principle
 
@@ -279,22 +241,15 @@ gate.
 
 ## When a violation looks wrong
 
-Direct response owns devices that resemble defects. A deliberate
-fragment run trips sentence-level prose checks. A repeated opener used
-as anaphora across four lines looks like the structural monotony
-`prose/low-burstiness` exists to catch. A page-level rhythm built on
-triplets meets `tells/rule-of-three-density`.
+Direct response owns devices that resemble defects: a deliberate
+fragment run, a repeated opener as anaphora across four lines
+(`prose/low-burstiness`), a page-level rhythm built on triplets
+(`tells/rule-of-three-density`). When a device is load-bearing and a
+universal rule fires on it, that is a register mismatch with the default
+contract: raise it to the user rather than rewording until the regex
+stops matching.
 
-When a device is genuinely load-bearing and a universal rule fires on
-it, that is a mismatch between the brief's register and this core's
-default general-audience contract. Raise it to the user per
-`hedgehog-copywriting-loop`'s rule on extending the contract. Do not
-reword until the regex stops matching while the prose underneath is
-unchanged, and do not treat a format module as license to relax
-`tells/*` or `prose/*`, because it never does.
-
-The error-severity format rules are a different case, and none of them
-have this escape hatch. Copy with no action verb is not direct response.
-Copy with no number is not making a claim anyone can check. A vague
-benefit phrase is an empty slot. An unqualified claim is legal exposure.
-Fix those at the root.
+The error-severity format rules have no escape hatch. Copy with no
+action verb is not direct response, copy with no number makes no
+checkable claim, a vague benefit phrase is an empty slot, and an
+unqualified claim is legal exposure. Fix those at the root.
