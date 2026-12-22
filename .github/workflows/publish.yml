@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - package.json
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -18,12 +19,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
+      # On a push, "before" is package.json before the whole push
+      # (github.event.before), so a bump followed by more commits in one push
+      # still releases. A manual run has no push to read, so it compares
+      # against the version live on npm.
       - id: version
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
-          before=$(git show HEAD^:package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version' 2>/dev/null || echo "")
           after=$(node -p 'require("./package.json").version')
+          if [ -n "$BEFORE_SHA" ]; then
+            before=$(git show "$BEFORE_SHA:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version' 2>/dev/null || echo "")
+          else
+            before=$(npm view "$(node -p 'require("./package.json").name')" version 2>/dev/null || echo "")
+          fi
           echo "before=$before" >> "$GITHUB_OUTPUT"
           echo "after=$after" >> "$GITHUB_OUTPUT"
 
