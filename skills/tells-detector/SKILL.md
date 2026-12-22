@@ -5,17 +5,13 @@ description: Reference for what scripts/check-copy's AI-tell rules actually flag
 
 # Tells Detector
 
-`scripts/check-copy/rules/tells.mjs` is the actual gate — this skill
+`scripts/check-copy/rules/tells.mjs` is the actual gate. This skill
 explains what it checks and why, so a `tells/*` violation gets fixed at
-the root cause rather than reworded just enough to dodge one regex.
-Never substitute a manual read of this list for actually running
-`node scripts/check-copy/index.mjs`; the whole point of this core is
-that the check is mechanical, not agent-graded.
+the root cause rather than reworded to dodge one regex.
 
 Sourced from Wikipedia's "Signs of AI writing" essay (WikiProject AI
-Cleanup) and the AI-tell detection literature it's drawn from, plus
-prior art already proven out in the `landing-page` core's `landing-copy`
-skill. Frequency, not presence, is the real signal — one hedge or one
+Cleanup) and the detection literature behind it. Frequency, not
+presence, is the real signal — one hedge or one
 long sentence in a document is normal prose. That's why vocabulary and
 phrase rules fire on every occurrence (a banned word has no legitimate
 frequency floor) while structural rules (em dash, rule-of-three) fire
@@ -125,10 +121,7 @@ behalf".
 
 ## When a violation looks wrong
 
-If a genuinely load-bearing use of a "banned" word is being flagged
-(e.g. a technical document about a `robust` statistical estimator,
-where the word is a term of art, not filler), that's a signal the
-brief's register doesn't match this core's default general-audience
-contract — raise it to the user per `hedgehog-copywriting-loop`'s rule
-on extending the contract, rather than working around the flag
-silently.
+A load-bearing use of a "banned" word (a technical document about a
+`robust` statistical estimator) signals a register mismatch with the
+general-audience contract. Raise it to the user; the contract is
+extended deliberately, never worked around per draft.

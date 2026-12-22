@@ -10,12 +10,8 @@ description: Reference for what scripts/check-copy's tweet format rules actually
 
 `scripts/check-copy/rules/formats/tweet.mjs` is the actual gate. This
 skill explains what it checks and why, so a `format/*` violation on a
-post for X gets fixed at the root cause rather than trimmed just enough
-to clear a threshold. Never substitute a manual read of this list for
-running the script; the premise of this core is that the check is
-mechanical, not agent-graded.
-
-Invoke it on a file holding one draft post:
+post for X gets fixed at the root cause rather than trimmed to clear a
+threshold.
 
 ```
 node scripts/check-copy/index.mjs <file> --format tweet
@@ -23,28 +19,15 @@ node scripts/check-copy/index.mjs <file> --format tweet --premium
 ```
 
 `--premium` raises the character ceiling from 280 to 25000 and changes
-nothing else. Pass it only when the author's account actually has
-Premium and the extra length earns itself.
-
-The universal contracts run underneath this one on every invocation:
-`tells-detector` for AI vocabulary and phrasing, `prose-quality` for
-readability and sentence rhythm. The tweet module only adds what those
-two cannot see, which is the platform itself. For longer pieces, the
-sibling format contracts are `ad-copy`, `landing-page-copy`, and
-`direct-response-copy`.
+nothing else. Pass it only when the author's account has Premium and the
+extra length earns itself.
 
 ## Scope
 
-This skill covers a single post. Threads are out of scope: no numbering
-scheme, no per-post hook chain, no continuation logic. If an idea needs
-a second post to land, that is a signal to cut it down to one claim, and
-the gate will say so through `format/tweet-length` when the draft runs
-long.
-
-The skill also ends at the draft. This core writes copy and gates it. It
-does not publish, schedule, or post anywhere, and it has no notion of a
-posting window or an approval card. What comes out is a file that
-exited 0.
+This skill covers a single post. Threads are out of scope: if an idea
+needs a second post to land, cut it down to one claim. The skill ends at
+the draft; this core writes and gates copy and never publishes or
+schedules it.
 
 ## What the gate checks
 
@@ -99,28 +82,17 @@ reproduces two quirks of X's own counter:
    wide-glyph ranges. The helper walks the string by code point and
    charges 2 for anything in those ranges, 1 for everything else.
 
-Both directions matter. A draft with three emoji is 3 characters longer
-than `.length` reports, so a raw string count of 279 can be a real count
-of 282, and a draft that looked fine in an editor gets rejected at post
-time. A draft carrying a long URL runs the other way: `.length` says 340
-and the real count is 186, so a naive check would send the author off to
-cut a post that was already inside the limit. Neither error is one an
-author catches by eye, which is the reason the helper exists.
+Both directions matter: three emoji make a raw count of 279 a real 282,
+and a long URL makes a raw 340 a real 186, so a post inside the limit
+needs no cutting. Neither is visible by eye.
 
 ## Why the first line carries the whole post
 
-A single post on X has no "see more" fold. The reader sees the opening
-line while scrolling and decides, in that line alone, whether the rest
-exists for them. Nothing arrives later to rescue an opener that only
-makes sense once line two lands.
-
-The practical test: read the first line by itself and ask whether it is
-a complete provocation. If the answer is "well, it sets up the next
-bit", rewrite it. The setup was the problem.
-
-`format/weak-hook` catches the length version of this failure. It cannot
-catch the semantic version, where a short first line is still a windup.
-That one is on the writer.
+A single post on X has no "see more" fold. The reader decides in the
+opening line alone whether the rest exists for them. Read the first line
+by itself: if it only sets up the next bit, rewrite it. `format/weak-hook`
+catches the length version of this failure; a short first line that is
+still a windup is on the writer.
 
 ## Hook formulas
 
@@ -252,33 +224,22 @@ you think?" is not that question.
 
 ## Anti-patterns
 
-- Padding a one-line idea with filler so it looks substantial. If the
-  idea is one line, ship one line.
-- A hashtag stack, or any hashtag doing work that a word in the sentence
-  should do.
+- Padding a one-line idea with filler. If the idea is one line, ship one
+  line.
 - More than one emoji, and any emoji at all on a serious or contrarian
   take.
-- An all-caps opener standing in for a strong verb.
-- A rule-of-three list where the three items are abstractions. This one
-  fires in `tells-detector` as well.
 - Hard-selling the author's own product. One natural mention is the
   ceiling.
-- Engagement bait in any of the forms the gate names, and its softer
-  cousins that the regexes do not catch. The rule is a floor.
+- Engagement bait in the softer forms the regexes do not catch.
 
 ## When a violation looks wrong
 
-`format/body-link` on a post whose entire purpose is the link, or
-`format/weak-hook` on a single dense opening line that genuinely needs
-its length, are the two warnings most likely to be correct-but-wrong for
-a given brief. Both are warnings for exactly that reason, and a report
-carrying only warnings still passes the gate.
+`format/body-link` on a post whose entire purpose is the link, and
+`format/weak-hook` on a single dense opening line that needs its length,
+are the warnings most likely to be right for a given brief; a report
+carrying only warnings passes.
 
-The error-severity rules are different. If `format/tweet-length`,
-`format/hashtag-count`, `format/engagement-bait`, or
-`format/all-caps-hook` fires on something the brief actually calls for,
-that is a signal the brief's medium does not match this format contract:
-a post going to another platform, or copy destined for a paid placement
-where the rules differ. Raise it to the user per
-`hedgehog-copywriting-loop`'s rule on extending the contract, rather
-than working around the flag silently.
+An error-severity rule (`format/tweet-length`, `format/hashtag-count`,
+`format/engagement-bait`, `format/all-caps-hook`) firing on something the
+brief calls for signals that the brief's medium does not match this
+contract, such as a post going to another platform. Raise it to the user.

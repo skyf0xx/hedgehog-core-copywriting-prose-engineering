@@ -5,22 +5,13 @@ description: Reference for what scripts/check-copy's prose-quality rules actuall
 
 # Prose Quality
 
-`scripts/check-copy/rules/prose.mjs` is the actual gate — this skill
+`scripts/check-copy/rules/prose.mjs` is the actual gate. This skill
 explains what it checks and why. Where `tells-detector` catches
-vocabulary and phrasing that specifically mark text as LLM-generated,
-this rule set catches prose weaknesses that make writing hard to read
-regardless of whether an AI wrote it — the classic style-guidance
-lineage (Orwell's six rules, Strunk & White's "omit needless words" and
-active-voice preference, Gary Provost's sentence-rhythm principle,
-Helen Sword's "zombie nouns") made mechanical.
-
-Backed by real libraries rather than hand-rolled heuristics: the
-`retext` ecosystem (`retext-passive`, `retext-intensify`,
-`retext-repeated-words`) for grammatical pattern detection,
-`write-good` for wordy-phrase and cliché heuristics, and `flesch` /
-`flesch-kincaid` for genuine readability formula scores — the same
-class of tool `proselint` and Vale use, not a from-scratch
-reimplementation of syllable counting or sentence tokenization.
+phrasing that marks text as LLM-generated, this rule set catches prose
+weaknesses that make writing hard to read whoever wrote it: Orwell's six
+rules, Strunk & White's "omit needless words", Gary Provost's
+sentence rhythm and Helen Sword's "zombie nouns", made mechanical with
+the `retext` ecosystem, `write-good`, and `flesch` / `flesch-kincaid`.
 
 ## What each rule catches
 
@@ -85,9 +76,8 @@ zero at the cost of a sentence that reads worse for it.
 
 ## When a violation looks wrong
 
-A domain that genuinely requires a lower reading-ease score (deep
-technical documentation, a regulatory notice) or heavier passive voice
-(a process description with no clear actor) is a signal the brief's
-register doesn't match this core's default general-audience contract —
-raise it explicitly rather than silently accepting a failing or
-warning-heavy report as "good enough for this case."
+A domain that needs a lower reading-ease score (deep technical
+documentation, a regulatory notice) or heavier passive voice signals a
+register mismatch with the general-audience contract. Raise it to the
+user rather than accepting a failing or warning-heavy report as good
+enough.
