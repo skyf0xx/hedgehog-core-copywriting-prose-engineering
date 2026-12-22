@@ -124,193 +124,27 @@ mechanics in service of that.
 
 ## Headlines
 
-The headline does most of the work. Caples measured one headline
-outpulling another by 19.5x on the same product and the same offer.
-Ogilvy's number: on average five times as many people read the headline
-as read the body.
-
-**The master formula:** action verb, plus specific outcome, plus a
-timeframe or a contrast.
-
-- "Ship your startup in days, not weeks"
-- "Save 4 hours per person every single week"
-- "Build a $10K/month business in 90 days"
-
-The contrast form ("days, not weeks") builds a before and after inside
-six words.
-
-**The story headline.** Caples again, with the most famous ad headline
-ever written: "They Laughed When I Sat Down at the Piano... But When I
-Started to Play!" That is a complete story in fifteen words.
-Embarrassment, then triumph. The pattern: "They [doubted] when I
-[action]... But when I [result]..."
-
-**The specificity headline.** Ogilvy's Rolls-Royce line: "At 60 miles an
-hour, the loudest noise in this new Rolls-Royce comes from the electric
-clock." It never says "quiet car". The reader reaches that conclusion
-alone, which is why it holds. The pattern: a specific number or metric,
-plus an unexpected comparison or detail.
-
-**The question headline.** "Do You Make These Mistakes in English?" ran
-for forty years. The reader thinks "what mistakes?" and self-selects.
-The pattern: "Do you [common struggle]?" or "What if you could
-[desirable outcome]?"
-
-**The transformation headline.** "From Broke Musician to $100K/Year
-Music Teacher." Before and after in one line, with the reader placing
-themselves in the before. The pattern: "From [bad state] to [good
-state]".
-
-**Why headlines fail:** reaching for clever instead of clear; forgetting
-the reader's self-interest; vague claims where a specific belongs (this
-is what `format/vague-benefit` catches); and telling the whole story so
-that nothing is left to discover.
-
-Caples' working advice was to write at least five headlines. One of
-them will beat the others by somewhere between 2x and 10x, and it will
-not be the one you expected.
+Open [references/headlines-and-openings.md](references/headlines-and-openings.md) when writing or revising a headline.
 
 ## Opening lines
 
-The first sentence has exactly one job: earn the second sentence.
-
-- **Direct challenge.** "You've been using Claude wrong." Stops the
-  scroll, creates tension, self-selects readers who suspect it might be
-  true.
-- **Story.** "Last Tuesday, I opened my laptop and saw a number I
-  couldn't believe: $47,329 in one day." The reader is inside the scene
-  before noticing this is sales copy.
-- **Confession.** "I'll be honest with you. I almost gave up on this
-  business three times." Vulnerability disarms skepticism.
-- **Specific result.** "In 9 months, we did $400k+ on a vibe-coded
-  website using these exact methods." Numbers buy credibility, and the
-  reader wants the how.
-- **Question.** "Have you ever stared at a blank page, knowing you need
-  to write something that sells... and just froze?" If the question
-  matches their reality, they are already reading.
-- **The short sentence.** Sugarman's approach: "It's simple." "Here's
-  the truth." "This works." Near-zero friction to begin. They are in
-  paragraph two before deciding to be.
-
-**Openings to avoid:** the pace-of-the-modern-world scene-setter, the
-"are you ready to" question with a stock aspiration attached, the
-greeting that welcomes the reader and thanks them for arriving, the
-table of contents that announces what this article will teach, and the
-invitation to dive in. These are generic enough to head any document
-about anything, which is the problem. Several of them also trip
-`tells/banned-phrase` or `format/vague-benefit` outright, so they fail
-the gate as well as the reader.
+Open [references/headlines-and-openings.md](references/headlines-and-openings.md) when writing or revising the first lines of the page.
 
 ## Curiosity gaps and open loops
 
-The brain wants closure. Open a loop and the reader keeps going to close
-it.
-
-**Creating the gap.** "10 Tips for Better Writing" tells you exactly
-what you get, so there is no reason to read on. "I tested 47 headlines.
-One pattern beat everything else by 3x." raises a question the reader
-now has to answer.
-
-**Seeds of curiosity.** End paragraphs with a pull into the next one:
-"But that's not even the best part." "Here's where it gets
-interesting." "Let me explain why." "Which brings me to the real
-secret." "Now here's the thing..." Two to four per page. Every
-paragraph ending on a tease reads as a tic.
-
-**The partial reveal.** "The formula has three parts. The first one is
-obvious. The third one is counterintuitive. But the second one? That's
-where the magic happens." The reader now needs the second part
-specifically.
-
-**Closing loops.** Every loop you open must close. Tease "the one thing
-that changed everything" and never deliver it, and you have spent trust
-you will not get back. Close small loops within one to three
-paragraphs; close big ones by the end of the piece.
+Open [references/body-craft.md](references/body-craft.md) when the copy needs a pull from one section to the next.
 
 ## Flow: the slippery slide
 
-Sugarman's image: the reader should be so compelled that they cannot
-stop until they have read all of it, as if sliding down a slippery
-slide. Every element exists to deliver the next element.
-
-**Bucket brigades.** Short connectives that smooth the seam between
-paragraphs: And. So. Now. But. Look. Here's why. Truth is. Turns out.
-The result? Think about it.
-
-Without one: "Most landing pages focus on features. Benefits are what
-customers care about." With one: "Most landing pages focus on features.
-Here's the thing: benefits are what customers care about."
-
-**The stutter technique.** Repeat a word from the previous sentence in
-the first sentence of the next paragraph.
-
-> "Now we're going to look at a more sophisticated technique.
->
-> A technique used by professional writers, but often overlooked by
-> copywriters."
-
-"Technique" bridges the gap, which is smoother than starting cold.
-
-**Short first sentences.** The opening sentence of any section should be
-almost effortless to read. "It's simple." "Here's the problem." "This
-works." Momentum builds from a standing start, so make the start easy.
-
-**Vary paragraph length.** Uniform paragraphs read as monotone. Short.
-Then a medium one that expands, adds the detail, gives the eye somewhere
-to rest. Then short again. This is also what keeps
-`prose/low-burstiness` quiet, since that rule measures the same thing
-from the other side.
-
-**Momentum killers:** jargon the reader must stop to decode; long
-paragraphs with no break; tangents off the main thread; weak
-transitions that jar; and the same sentence structure used too many
-times running.
+Open [references/body-craft.md](references/body-craft.md) when the page loses momentum between sections.
 
 ## Pain quantification
 
-Vague problems feel overwhelming. Quantified problems feel solvable, and
-a quantified problem is something the reader can weigh against a price.
-
-Do the arithmetic in front of them:
-
-> 4 hrs to set up emails + 6 hrs designing a landing page + 4 hrs to
-> handle Stripe webhooks + 2 hrs for SEO tags + ∞ hrs overthinking...
->
-> = 22+ hours of headaches.
->
-> There's an easier way.
-
-Seeing "22+ hours" is what lets a reader decide whether eliminating it
-is worth $99.
-
-The other approach is the scenario that makes them feel it: "Imagine
-the scene: you and your team get an urgent email, so you rapidly reply.
-But just after you hit send, your team replies as well. In the best
-case, you look disorganized. In the worst case, you contradict each
-other." They have been there. Now the problem is felt rather than
-acknowledged.
+Open [references/body-craft.md](references/body-craft.md) when writing or revising the problem section.
 
 ## The "So what?" chain
 
-The default failure of machine-written copy is stopping at the first
-layer of benefit. "Saves time." "Increases productivity." "Helps you
-grow." All true, all inert.
-
-For every feature, ask "so what?" until you hit something emotional or
-financial:
-
-> **Feature:** Fast database.
-> *So what?*
-> **Functional:** Queries load in milliseconds.
-> *So what?*
-> **Financial:** Users don't bounce, revenue doesn't leak.
-> *So what?*
-> **Emotional:** You stop waking up stressed about churn.
-
-The bottom of the chain is where the copy lives. Not "saves 4 hours"
-but "close your laptop at 5pm instead of 9pm". Not "automates outreach"
-but "wake up to replies instead of a blank inbox". Three levels down,
-then write.
+Open [references/body-craft.md](references/body-craft.md) when a claim reads as a feature with no consequence.
 
 ## Rhythm and alternation
 
@@ -421,118 +255,11 @@ friction reducers beneath it.
 
 ## Video scripts
 
-When the deliverable is a VSL, TSL, or video ad that hands off to an
-editor, the format matters as much as the words. The editor is a
-creative collaborator with judgment of their own.
-
-**Deliver the voiceover as the primary artifact, with minimal
-direction.** Editors read bracketed notes as mandatory rather than
-suggestive. A script carrying [CUT TO X], [B-ROLL Y], [TRANSITION Z] on
-every line reads as a contract, so instead of cutting, the editor books
-a call to settle the directions first. The script that looks more
-thorough is the one that delays the edit. Most editors will pick better
-B-roll, transitions, music and pacing than you would have described in
-brackets anyway.
-
-**The default is voiceover only.** Plain paragraphs of what the
-narrator says, broken where they should breathe. No "Hook / Problem /
-Promise" headers inside the script itself; if those labels are needed
-at all, they go in a one-line note at the top.
-
-**Add a bracketed visual direction only when one of these is true:**
-
-- A number, claim, or quote must appear on-screen for the viewer to
-  register it (price, statistic, guarantee terms, URL)
-- A product shot, screen recording, or specific supplied asset has to
-  land at a precise moment, and the audio alone does not make that
-  obvious
-- A comedic or dramatic beat depends on visual timing: a punchline
-  reveal, a hard cut, a freeze frame
-- A piece of B-roll is non-obvious enough that the script reads
-  differently with it than without it
-
-Over-directed, which triggers a clarification meeting:
-
-> [CUT TO: extreme close-up of clock ticking] [B-ROLL: stressed man at
-> desk, papers flying] "Most people waste 4 hours every morning..."
-> [TRANSITION: hard cut to bright kitchen] [B-ROLL: woman smiling,
-> sipping coffee] "...but there's a faster way to start the day."
-
-Right amount, where the editor moves immediately:
-
-> Most people waste 4 hours every morning... but there's a faster way
-> to start the day.
->
-> [ON-SCREEN: "4 hours = 1,460 hours/year"]
-
-The on-screen text earns its bracket because the number needs visual
-anchoring. Imagery, mood and cuts stay the editor's call.
-
-**Conventions:** voiceover as plain text with no surrounding quotes, and
-paragraph breaks where the narrator breathes. Direction cues bracketed,
-all-caps tag, one line: `[ON-SCREEN: "$47/month"]`, `[B-ROLL: founder at
-whiteboard]`, `[PRODUCT SHOT]`. A cue that needs a paragraph of
-explanation belongs in a conversation with the editor before they start,
-somewhere other than the script.
-
-If the user asks for a full shot list or a shooting script, that is a
-different deliverable from a VSL handoff. Confirm before producing one,
-because the lean voiceover-first script is usually what was wanted.
+Open [references/video-scripts.md](references/video-scripts.md) when the deliverable is a VSL, TSL, or video ad script.
 
 ## Classic frameworks
 
-**Eugene Schwartz: the five levels of awareness.** The headline and the
-approach have to match where the reader already is.
-
-1. *Unaware.* No knowledge that they have a problem. Lead with identity
-   or emotion rather than the problem itself.
-2. *Problem-aware.* They feel the problem, but do not know solutions
-   exist. Name the problem vividly, then reveal that it is solvable.
-3. *Solution-aware.* They know solutions exist but not yours. Show what
-   makes your specific mechanism different.
-4. *Product-aware.* They know your product and have not bought. Handle
-   objections, add proof, create urgency.
-5. *Most aware.* They want it and need a push. Lead with the deal.
-
-The rule that falls out: the less aware they are, the longer the copy
-has to be.
-
-**Claude Hopkins, Scientific Advertising.** Advertising is salesmanship
-in print, and the only purpose is to make sales. Reason-why copy does
-not merely claim, it explains why the product works. Specificity creates
-belief, which is why "cleans 99.6% of bacteria" beats "cleans almost all
-bacteria". Test everything with coupons, codes, and splits. Headlines
-do the heavy lifting.
-
-**David Ogilvy.** On average five times as many people read the headline
-as read the body copy. Write the way you talk, naturally. Tell the
-truth, but make the truth fascinating. Give facts, because readers
-remember facts rather than adjectives.
-
-**Gary Halbert, The Boron Letters.** Find a starving crowd first,
-because the offer matters more than the copy. Write to one person, using
-"you" and "I". Tell stories instead of pitches, since stories disarm
-skepticism. Read the copy aloud, and fix whatever comes out lumpy.
-AIDA still holds: attention, interest, desire, action.
-
-**John Caples, Tested Advertising Methods.** One headline can outpull
-another by 19.5x on an identical product and offer. Self-interest beats
-cleverness. Specifics beat generalities. Test at least five headlines,
-because one will land somewhere between 2x and 10x better than the rest.
-
-**Joseph Sugarman, the slippery slide.** Every element has one job,
-which is to get the reader into the next element. Seeds of curiosity end
-paragraphs by pulling forward. His list of psychological triggers runs
-to 31; the heaviest are honesty, proof, specificity, familiarity, and
-story. The buying environment (layout, price anchoring, logical flow, a
-clear action) is part of the copy.
-
-**Robert Collier, the six essentials of every letter.** An opening that
-grabs attention. Description or explanation. An argument for buying.
-Persuasion to buy now. A risk-free offer. A clear call to action. And
-underneath all six, the line everything else in this skill is a
-technique for: enter the conversation already taking place in the
-customer's mind.
+Open [references/classic-frameworks.md](references/classic-frameworks.md) when the brief names a framework or the page needs a structural skeleton.
 
 ## Before you run the gate
 

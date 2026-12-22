@@ -152,126 +152,15 @@ reads as noise.
 
 ## Schwartz's five levels of awareness
 
-Eugene Schwartz's model decides the headline, the copy length, the
-angle, and where the click should land. The rule underneath is that
-the less the reader already knows, the longer and more indirect the
-copy has to be.
-
-| Level | Lead with | Length | Send to |
-|---|---|---|---|
-| Unaware | Identity or emotion, not the problem | Long, educational | Advertorial |
-| Problem-aware | Name the pain vividly, tease a mechanism | Medium-long | Long-form sales page or advertorial |
-| Solution-aware | Differentiate your mechanism | Medium | Sales page or long product page |
-| Product-aware | Handle objections, add proof | Short-medium | Product page |
-| Most-aware | Lead with the deal | Short | Checkout or offer page |
-
-An unaware reader has no idea a problem exists, so an ad that opens
-with the product is answering a question they have not asked. A
-most-aware reader already knows the product and is waiting on a reason
-to act now, so an ad that opens with education wastes their patience.
-Both failures look identical in the report (a clean pass) and different
-in the results, which is why the gate cannot catch them and you have
-to.
+Open [references/awareness-and-funnel.md](references/awareness-and-funnel.md) when the brief does not say how much the audience already knows.
 
 ## Funnel position and the sell-the-click decision
 
-Funnel position is a separate axis from awareness. Cold traffic knows
-nothing about you, so lead with problem or curiosity and expect to
-educate. Warm traffic has seen you before, so go more direct and lean
-on the mechanism. Retargeting has already visited the page, so handle
-objections, bring social proof, and add urgency.
-
-The larger strategic call is what the ad itself is for.
-
-**Sell the click.** A short caption, a curiosity-driven image or video,
-minimal information revealed. The ad's only job is the click; the page
-it lands on does the selling. Best for unaware and problem-aware
-audiences, products that need explaining, and high-ticket offers.
-
-**Sell the solution.** A longer video with education, visual demos, and
-proof. The ad does most of the selling and the page only has to close.
-Best for solution-aware audiences and up, simple or visual products,
-and lower price points.
-
-One rule connects the two: showing the product in the ad makes the
-viewer product-aware. Sending a product-aware viewer to a page written
-for someone who has never heard of the product wastes the awareness you
-just created. Send them to a product or offer page instead. Large
-advertisers commonly run both strategies at once against different
-audiences.
-
-Where the click lands is a separate contract with its own gate. See
-`landing-page-copy` for short-form pages and `direct-response-copy` for
-long-form sales pages.
+Open [references/awareness-and-funnel.md](references/awareness-and-funnel.md) when deciding between selling in the ad and selling the click.
 
 ## Hooks
 
-The hook is the biggest single lever in ad performance, which is why it
-is also the thing to test most.
-
-| Type | Shape | Use when |
-|---|---|---|
-| Curiosity | "There's a reason [the usual source] won't mention [the topic]" | Cold, unaware |
-| Contrarian | "Everything you've been told about X is wrong" | Problem-aware, skeptical |
-| Social proof | "Over [count from the brief] [audience] have tried [named method]" | Solution-aware and up |
-| Story | "Last [month] I [real starting situation from the brief] and [what was said]" | Cold, emotional markets |
-| Demographic callout | "Attention men over 50 who..." | Cold, tightly targeted |
-| Result | "I [real result from the brief] in [timeframe] without [real tradeoff avoided]" | Warm, retargeting |
-| Pattern interrupt | "Stop scrolling. This actually matters." | Cold, saturated markets |
-| Fascinating fact | "Your liver processes 500+ chemicals before breakfast" | Unaware, education-first |
-
-Hook rules:
-
-- Every figure, person, and result in a hook comes from the brief or its
-  source material; the bracketed slots above are filled from there, never
-  invented.
-- The first line of text (or the first three seconds of video) has to
-  arrest attention on its own.
-- Keep the curiosity fragmented and open-ended. A complete fascination
-  closes the loop and removes the reason to click.
-- Be specific. "47,312 women" outperforms "thousands of women" because
-  the odd number reads as counted rather than claimed.
-- Hint at what the reader will discover without revealing it.
-- Say what it is not to intensify what it is. Rule out a diet, then a
-  pill, then exercise, and the reader leans in on what is left.
-- A winning hook can run for months. Keep testing new ones against it.
-
-### The curiosity toolbox
-
-**Open loops** create an information gap that only a click closes.
-"I tested 47 headlines. One pattern beat everything else by 3x."
-The reader now wants to know which pattern.
-
-**Tangible curiosity** makes the gap concrete. "Discover the secret to
-weight loss" is vague enough to ignore. "Discover the 7-second morning
-trick that targets the fat cells your body forgot about" names a
-duration, a time of day, and a mechanism, so there is something
-specific to be curious about.
-
-**Bucket brigades** are transitions that pull the reader forward: "But
-here's the thing...", "Here's what I discovered...", "This is where it
-gets interesting...", "Wait, it gets better...", "Now here's what
-nobody tells you...". Use two or three per ad. Ending every paragraph
-on a bridge gets tiresome fast.
-
-### Intrigue intensifiers
-
-- **Say what it is not.** "It isn't a diet. It isn't a supplement.
-  It isn't exercise. It isn't willpower."
-- **Say where it is not.** "You won't find it in any store, any
-  pharmacy, any website."
-- **Drop a specific hint.** "It's 150 million years old." "It's smaller
-  than a nickel." "It grows only above 12,000 feet in the Andes."
-- **Anchor to authority.** A named institution, a named study, a named
-  publication. Vague attribution of the "some researchers reckon" kind
-  is banned outright by `tells/banned-phrase`, so name the source or
-  drop the claim.
-
-The mechanism itself is what makes the solution different from
-everything the reader already tried. Strong mechanisms are credible
-(backed by the most authoritative source available), rare or hard to
-find, small and specific (a "7-second trick" beats a "20-minute
-routine"), and low-effort to apply.
+Open [references/hooks.md](references/hooks.md) when choosing or writing the hook of the primary text.
 
 ## The WHY / WHAT / HOW structure
 
@@ -330,41 +219,7 @@ Three levels down is where the copy lives. Write "close your laptop at
 
 ## UGC and video scripts
 
-Two short-form video shapes belong in this format. Long-form video
-sales letters are a different contract; see `direct-response-copy`.
-
-**Short talking head (15 to 60 seconds).** The goal is to look and
-sound like a real person filmed it on a phone.
-
-```
-[HOOK 0-3s]      Pattern interrupt, question, or bold claim.
-                 VISUAL: talking to camera, casual setting.
-[PROBLEM 3-10s]  Name the pain specifically enough that they nod.
-                 VISUAL: relatable scenario.
-[MECHANISM 10-25s] Tease the discovery, explain just enough.
-                 VISUAL: showing or demonstrating the product.
-[RESULT 25-40s]  A specific transformation with numbers.
-                 VISUAL: the result, genuine reaction.
-[CTA 40-60s]     Natural close that sounds like a recommendation.
-                 VISUAL: direct to camera.
-```
-
-**Story-style video (60 to 120 seconds).** A personal narrative arc,
-strongest in emotional markets. Open in the middle of the struggle
-("Six months ago I couldn't look at myself in the mirror"), move
-through failed attempts, then the turning point, then a transformation
-with real numbers and a real timeline, then close on a recommendation
-rather than a pitch.
-
-Voice rules for both: first person and conversational, occasional
-verbal filler ("honestly", "I mean") for authenticity, concrete details
-over vague claims, and a CTA that sounds like advice to a friend. Mark
-on-screen action with `[VISUAL]` notes.
-
-The authenticity test before delivering any script: would a real person
-say this out loud, on camera, to their own phone? If it sounds like a
-copywriter wrote it, rewrite it. A UGC script should read slightly
-imperfect, because that is what makes it believable.
+Open [references/ugc-and-video-scripts.md](references/ugc-and-video-scripts.md) when the ad is a short-form video or UGC script.
 
 ## Testing and variation
 
