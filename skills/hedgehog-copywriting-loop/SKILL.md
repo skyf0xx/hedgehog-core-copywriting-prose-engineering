@@ -32,55 +32,29 @@ reads it, and `premium: true` for a tweet on X Premium):
 | `direct-response` | a required CTA, a required number, vague-benefit claims, proof past 150 words | `direct-response-copy` |
 | `tweet` | the 280-character limit (25,000 with `premium: true`), one hashtag, engagement bait, all-caps openers | `tweet-copy` |
 
-Why these are gates rather than guidance: before the format contracts
-existed, a 446-character "tweet" carrying five hashtags, a body link and
-"RT if you agree" passed this core's gate with zero errors, and so did a
-Meta ad with an 81-character headline promising readers they would "make
-money fast with zero risk". Both are rejected outright by the platforms
-they were written for. No prose rule can see either defect, because
-nothing about the sentences themselves is wrong.
-
-Three things follow, and the loop holds to all three:
-
-- **A format contract only ever adds.** None of them relaxes a universal
-  rule, so no copy type is licensed to sound more like an LLM because of
-  where it ships.
-- **The format comes from the brief, never from the draft.** The brief is
-  read-only once the draft layer starts, so a draft that reads like a
-  landing page under a `type: tweet` brief is a mismatch to raise, not a
-  format to switch.
-- **Dropping the brief's format is not a fix.** Running a tweet through
-  the `prose` contract hides the character limit rather than meeting it.
+A format contract only adds to the universal pair, and the format comes
+from the brief, never from the draft; `copy-writer`'s Constraints own the
+`--brief` rule.
 
 ## Phase -1: ephemeral scratch setup (before Phase 0)
 
 Every invocation of this loop is ephemeral: it runs entirely in a hidden
 temp directory, and only the finished piece is copied back to wherever
-the user actually started. There is no persistent, visible install of
-this core in the old sense — nothing under this core lives in the
-user's project directory except the one file the courtesy export drops
-there. Run these steps in order, before anything else in the session:
+the user started. Nothing of this core lives in the user's project
+directory except the courtesy export. Run these steps in order, before
+anything else in the session:
 
-1. **Capture the user's real starting directory first, before anything
-   else happens**: `ORIGDIR="$PWD"`. This ordering matters because
-   `$ORIGDIR` is the one piece of state this loop cannot reconstruct
-   later — everything else the loop creates lives inside the temp
-   directory and is fully discardable, but if `$ORIGDIR` isn't captured
-   before any `cd` happens, there is no way to know where the finished
-   piece should ultimately land.
+1. **Capture the user's real starting directory first**:
+   `ORIGDIR="$PWD"`. It is the one piece of state this loop cannot
+   reconstruct later; the finished piece lands there.
 2. **Run `hedgehog init --copywriting` from `$ORIGDIR`, unwrapped**:
    ```
    HEDGEHOG_CORE_NO_CACHE=1 npx @skyf0xx/hedgehog init --copywriting
    ```
    The CLI creates the scratch directory itself and `cd`s into it before
-   installing anything — it never lands `scripts/check-copy/`,
-   `core.yaml`, or anything else under `$ORIGDIR`. **Do not** `mktemp -d`
-   or `cd` before running this: the CLI already owns that, and wrapping
-   this command inside a manually-created directory only produces a
-   second, nested scratch directory that the CLI creates inside the
-   first — the install still lands in the CLI's own directory, not the
-   one made by hand, which would make the path captured in the next step
-   wrong.
+   installing anything, so nothing lands under `$ORIGDIR`. A manual
+   `mktemp -d` or `cd` first produces a second, nested scratch directory
+   and makes the path captured in the next step wrong.
 3. **Capture the scratch path the command just printed** —
    `(copywriting installs to a scratch directory, never here — using
    <path>)` is the first line of output — as `$SCRATCH` for the rest of
@@ -90,25 +64,17 @@ there. Run these steps in order, before anything else in the session:
    (cd "$SCRATCH" && pnpm install)
    ```
    `init --copywriting` lands `scripts/check-copy/`'s `package.json` and
-   the workspace's lockfile but never runs the install itself — every
-   `check-copy` invocation below imports packages (`unified`, `retext-*`)
-   that don't exist on disk until this runs. Do this once, right after
-   capturing `$SCRATCH`, before Phase 0 or any `check-copy` call — running
-   it lazily on the first gate failure works too, but doing it here
-   means that failure never happens.
-5. **The invariant from here on**: every `hedgehog` command for the
-   rest of this loop, and every file this loop writes (`.hedgehog/copy/`,
-   the BMAD archive under `.hedgehog/BMAD/`), happens inside `$SCRATCH`,
-   never `$ORIGDIR`. Every `hedgehog` invocation is wrapped as a
-   subshell, not a bare `cd`:
+   the lockfile but never runs the install, and every `check-copy`
+   invocation imports packages (`unified`, `retext-*`) that do not exist
+   on disk until it runs. Do it once, before Phase 0.
+5. **The invariant from here on**: every `hedgehog` command and every
+   file this loop writes (`.hedgehog/copy/`, the BMAD archive under
+   `.hedgehog/BMAD/`) lives inside `$SCRATCH`, never `$ORIGDIR`. Wrap
+   every `hedgehog` invocation as a subshell, since shell state (cwd)
+   does not persist between Bash tool calls:
    ```
    (cd "$SCRATCH" && HEDGEHOG_CORE_NO_CACHE=1 HEDGEHOG_NO_COMMUNITY_PROMPT=1 hedgehog ...)
    ```
-   A subshell guarantees a single missed wrapper on some later command
-   doesn't silently leave things pointed at the wrong directory, since
-   each Bash tool call is not guaranteed to persist shell state (cwd)
-   from the previous one anyway — a bare `cd` would only be as reliable
-   as remembering it happened.
 
 Every relative path named anywhere else in this document —
 `.hedgehog/copy/...`, `scripts/check-copy/...`, `core.yaml`,
@@ -132,86 +98,54 @@ Open [references/planning-intake.md](references/planning-intake.md) at Phase 0, 
 
 1. **`hedgehog claim --owner copy-writer --count 1`** emits the task
    packet for the ready layer.
-2. **Delegate to `copy-writer`.** This core's whole install is ephemeral
-   and same-session (Phase -1), so `copy-writer` was *just* written to
-   `.claude/agents/` moments ago — dispatch by name (`subagent_type:
-   copy-writer`) will reliably fail with "Agent type 'copy-writer' not
-   found" every single time, since this host only reads agent
-   registration once at session start, not mid-session. This isn't an
-   edge case to discover via a failed tool call: skip dispatch by name
-   entirely and read `.claude/agents/copy-writer.md` directly, then
-   follow it inline instead. (Root CLAUDE.md's "Delegating on this
-   host" note covers the same mechanism for every other core, where it
-   ordinarily *is* an edge case rather than the guaranteed path.) The
-   agent reads the brief, drafts copy into `.hedgehog/copy/final.md`,
-   then runs the gate and iterates on its report, to the iteration cap,
-   before presenting anything; `copy-writer` owns that cycle, the gate
-   command, how the JSON report is read, and the cap. Each iteration is
-   informal (no commit); only the final passing draft gets committed. A
-   draft that cannot clear errors within the cap usually means the brief
-   and the gate are in tension, and `copy-writer` surfaces that conflict
-   to the user rather than iterating blindly.
+2. **Delegate to `copy-writer`.** This core's install is ephemeral and
+   same-session (Phase -1), so `copy-writer` was written to
+   `.claude/agents/` moments ago, and this host only reads agent
+   registration at session start. Dispatch by name (`subagent_type:
+   copy-writer`) fails with "Agent type 'copy-writer' not found" every
+   time, so read `.claude/agents/copy-writer.md` directly and follow it
+   inline. (Root CLAUDE.md's "Delegating on this host" note covers the
+   same mechanism for other cores, where it is an edge case.)
+   `copy-writer` owns the cycle: drafting into `.hedgehog/copy/final.md`,
+   the gate command, reading the JSON report, and the iteration cap.
+   Iterations are informal (no commit); only the final passing draft is
+   committed. A draft that cannot clear errors within the cap usually
+   means the brief and the gate are in tension, and `copy-writer`
+   surfaces that to the user.
 3. **`hedgehog verify COPY-DRAFT --owner copy-writer`** — runs the draft layer's
    verify command, the same gate (not trusting step 2's informal run), and on pass writes the layer's commit
    (`feat(copy): draft`). On failure the task moves to `blocked`; go
    back to step 2, don't hand-commit around a block.
    1. **After verify passes and the layer's commit is written, drop a
-      courtesy export at `$ORIGDIR`**: copy the just-verified
+      courtesy export at `$ORIGDIR`**: copy the verified
       `.hedgehog/copy/final.md` to a plain file named from a kebab-case
-      slug of `00-brief.md`'s "what's being written" (fallback to
-      `article.md` if the brief text doesn't yield a clean slug), e.g.
+      slug of `00-brief.md`'s "what's being written" (fallback
+      `article.md`), e.g.
       ```
       cp "$SCRATCH/.hedgehog/copy/final.md" "$ORIGDIR/product-launch-announcement.md"
       ```
-      If that filename already exists at `$ORIGDIR`, append `-2`, `-3`,
-      … until it doesn't — never overwrite an earlier piece's export.
-      This is a courtesy copy only: `.hedgehog/copy/final.md` inside
-      `$SCRATCH` remains the canonical, gated artifact that verify and
-      any later steps reference; nothing about the layer chain or the
-      gate itself changes because of this. This single `cp` is the
-      *only* interaction this loop ever has with `$ORIGDIR` — never a
-      `cd` into it, never any `hedgehog` command run there — which is
-      what guarantees this loop cannot interfere with whatever project
-      (if any) the user happened to be sitting inside of when they
-      started.
-   2. **Once the export is confirmed present at `$ORIGDIR`** (e.g. after
-      the `cp` above completes without error), delete the temp
-      directory: `rm -rf "$SCRATCH"`. This is guarded on the copy having
-      actually succeeded — if the `cp` fails for any reason, `$SCRATCH`
-      must be left in place rather than deleted, since it would
-      otherwise be the only remaining copy of the finished work.
+      If that filename exists at `$ORIGDIR`, append `-2`, `-3`, … so an
+      earlier piece is never overwritten. `.hedgehog/copy/final.md` in
+      `$SCRATCH` stays the canonical gated artifact. This single `cp` is
+      this loop's only interaction with `$ORIGDIR`: no `cd` into it, no
+      `hedgehog` command run there.
+   2. **Once the export is confirmed at `$ORIGDIR`**, delete the temp
+      directory: `rm -rf "$SCRATCH"`. If the `cp` failed, leave
+      `$SCRATCH` in place, since it holds the only copy of the finished
+      work.
    3. **After `$SCRATCH` is gone, say this line to the user** (console
-      only — never written into the exported file or anywhere under
-      `$ORIGDIR`): this core has no persistent `.hedgehog/` of its own
-      to track a star prompt's answer in the way every other core's
-      `hedgehog verify` does (see `community.mjs` upstream), since each
-      session's state lives and dies with `$SCRATCH`. Asking every
-      session with no memory of a prior answer rules out that same
-      blocking, three-option prompt here — so this is a one-line,
-      non-blocking mention instead, said once per session, right after
-      reporting the piece is done, not before:
+      only, never written into the exported file or anywhere under
+      `$ORIGDIR`). This core has no persistent `.hedgehog/` to track a
+      star prompt's answer in, so the blocking three-option prompt does
+      not apply; a one-line, non-blocking mention, once per session,
+      right after reporting the piece is done, replaces it:
 
         Hope you like the copy — ⭐ star us to keep track of changes: https://github.com/skyf0xx/hedgehog
 
 ## Rules
 
-- **Never edit `.hedgehog/copy/final.md` to make a specific check pass
-  without addressing what it's actually flagging.** Deleting the word
-  "delve" from a sentence that's still structurally a hedge stack is
-  gaming the gate, not fixing the copy — the loop should always leave
-  the draft better, not just quieter.
-- **The format contract is not optional and not swappable.** Dropping
-  `--brief`, or overriding the format with a type the brief didn't name, turns a
-  failing draft into a passing report without changing the copy. That is
-  the same gaming move as rewording to dodge a regex, one level up.
-- **`checkCopy()`'s default thresholds are the general-audience
-  contract** (see `prose-quality`'s reading-ease floor and grade
-  ceiling) — this core ships one fixed rule set, not a per-project
-  voice profile, so don't invent exceptions ad hoc. If a real project
-  needs a different register, that's a signal to extend the contract
-  itself (a future voice-profile config), not to bypass it per-draft.
-- **The brief is read-only once the draft layer starts.** A brief that
-  turns out wrong mid-draft is a Correction Protocol case (the procedure is
-  `hedgehog-orchestrating`'s) — fix the
-  brief at its source, re-run the draft layer, not patch around it in
-  `final.md`.
+The gate-integrity rules (no gaming a check, `--brief` always, the fixed
+thresholds) are `copy-writer`'s Constraints. The brief is read-only once
+the draft layer starts; a wrong brief is a Correction Protocol case
+(`hedgehog-orchestrating`'s), fixed at its source and followed by a
+re-run of the draft layer.

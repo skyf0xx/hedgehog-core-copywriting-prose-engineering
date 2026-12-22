@@ -9,36 +9,18 @@ gate, revise on what it actually flags, repeat until it passes or the
 iteration cap surfaces a real conflict between the brief and the
 contract.
 
-### The skills — invoke these, don't improvise
+### The skills and the agent
 
-- **`hedgehog-copywriting-loop`** — the operating loop for this core,
-  start to finish: brief intake, then the draft/checkCopy()/revise
-  cycle. Invoke it at the start of any copy-writing session and for
-  "what's next"; it owns the iteration cap and what counts as a real
-  pass.
-- **`tells-detector`** — reference for what `scripts/check-copy`'s
-  AI-tell rules (`tells/*`) actually check and why: banned vocabulary,
-  negation formulas, hedge stacks, copula avoidance, em-dash and
-  rule-of-three density.
-- **`prose-quality`** — reference for what `scripts/check-copy`'s
-  prose-quality rules (`prose/*`) actually check and why: passive
-  voice, weasel words, readability score, sentence-length variance,
-  nominalization density.
-
-The two above are universal and run against every draft. Four more
-skills — `ad-copy`, `landing-page-copy`, `direct-response-copy`,
-`tweet-copy` — each document one per-format contract (`format/*`); the
-brief's `type:` field selects exactly one per project. Read the skill
-matching the copy type before drafting, since a format contract shapes
-the draft rather than only grading it afterwards — see the skill files
-themselves for what each one covers.
-
-### The agent
-
-`copy-writer` runs the `draft` layer: reads the locked brief and its
-`type:`, drafts into `.hedgehog/copy/final.md`, and iterates against the
-gate until it passes or a real conflict surfaces. See that agent file
-for the full constraint set, including the `--brief` rule.
+- **`hedgehog-copywriting-loop`**: the operating loop, brief intake then the
+  draft/checkCopy()/revise cycle. Invoke it at the start of any
+  copy-writing session and for "what's next".
+- **`tells-detector`** and **`prose-quality`**: what the universal `tells/*`
+  and `prose/*` rules check and why. They run against every draft.
+- **`ad-copy`**, **`landing-page-copy`**, **`direct-response-copy`**,
+  **`tweet-copy`**: one `format/*` contract each. The brief's `type:`
+  selects exactly one; read it before drafting, since it shapes the draft.
+- **`copy-writer`** runs the `draft` layer against the gate, and owns the
+  iteration cap and the gate-integrity constraints (including `--brief`).
 
 ## The constants (do not deviate)
 
@@ -59,9 +41,7 @@ fired; exits 1 with `pass: false` otherwise.
 `premium: true` line; `--format <type>` and `--premium` override them.
 The AI-tell and prose contracts run either way; the format contract adds
 what those rules cannot see, which is whether the copy obeys the medium
-it ships into. A 446-character post is a defect no prose rule can catch,
-because nothing about its sentences is wrong. `metrics.format` in the
-report names the contract that ran.
+it ships into. `metrics.format` in the report names the contract that ran.
 
 This core ships one fixed rule set per format — general-audience
 defaults (Flesch Reading Ease floor of 50, Flesch-Kincaid grade ceiling

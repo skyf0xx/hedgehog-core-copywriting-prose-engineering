@@ -15,27 +15,24 @@ copy that merely looks clean on your own read of it.
 
 `.hedgehog/copy/00-brief.md` — what's being written, for whom, and in
 what register. Read-only once this layer starts; a brief that turns
-out wrong is a Correction Protocol case (`hedgehog-orchestrating`'s procedure) handled at its source, not
-patched around here.
+out wrong is a Correction Protocol case (`hedgehog-orchestrating`'s procedure) handled at its source.
 
 The brief's `type:` field names the copy type, and decides which format
 contract the gate runs alongside the universal ones; the values and what
 each gates on are listed in `hedgehog-copywriting-loop`'s "Copy types".
-Read the reference skill that table names for the brief's type before
-drafting. A `premium: true` line on a tweet brief lifts the 280-character
+A `premium: true` line on a tweet brief lifts the 280-character
 limit to X Premium's 25,000.
 
-A brief with no `type:` is `prose`. Never pick a format the brief did
-not name: if the brief says `tweet` and the request reads like a landing
-page, that mismatch goes back to the user, since the brief is read-only
-here.
+A brief with no `type:` is `prose`. A format the brief did not name is
+never picked here: a `tweet` brief on a request that reads like a
+landing page goes back to the user.
 
 ## Workflow
 
 1. Read the brief. If it names source material (a repo, README, product
    notes, past chat context), read that too. Read the reference skill
-   for the brief's copy type before drafting, since the format contract
-   shapes the draft rather than merely grading it afterwards.
+   for the brief's copy type before drafting; the format contract shapes
+   the draft.
 2. Draft into `.hedgehog/copy/final.md`.
 3. Run the gate. `--brief` reads the format (and Premium) from the
    brief, so the invocation is the same for every copy type:
@@ -43,15 +40,13 @@ here.
    node scripts/check-copy/index.mjs .hedgehog/copy/final.md --brief .hedgehog/copy/00-brief.md
    ```
 4. Read the JSON report.
-   - `pass: false` — at least one error-severity violation. Fix the
-     actual thing each violation names (see `tells-detector` and
-     `prose-quality` for the universal rules, and the reference skill
-     for this copy type for the `format/*` ones), not just enough
-     wording to dodge the specific match. Re-run.
+   - `pass: false` — at least one error-severity violation. Fix what
+     each violation names (`tells-detector` and `prose-quality` explain
+     the universal rules, the copy type's reference skill the
+     `format/*` ones). Re-run.
    - `pass: true`, warnings present — weigh each warning against the
-     brief's register. Revise what's worth revising; a warning doesn't
-     block, so don't chase every one to zero at the cost of a sentence
-     that reads worse for it.
+     brief's register; a warning does not block, so skip any whose fix
+     makes the sentence read worse.
    - `pass: true`, no warnings — done.
 5. Cap at 6 iterations. If the draft still fails past that, stop and
    report the specific tension to the user (e.g. the brief's register
@@ -62,30 +57,22 @@ here.
 
 ## Constraints
 
-- Never present a draft that hasn't been run through the gate at least
-  once — "this reads clean to me" is not a substitute for the script's
-  exit code.
-- Never edit `final.md` to make a specific check pass without
-  addressing what it's actually flagging (e.g. don't delete the word
-  "delve" from a sentence that's still structurally a hedge stack).
-- Never invent a voice-profile exception ad hoc. The gate's default
-  thresholds are this core's one fixed contract; a real mismatch is
-  reported to the user, not bypassed per-draft.
-- Never drop `--brief`, or override the format it reads, to get a passing report. Running a
+- Present a draft only after the gate has run on it; the script's exit
+  code decides, not "this reads clean to me".
+- Address what a check flags. Deleting the word "delve" from a sentence
+  that is still structurally a hedge stack games the gate.
+- The gate's default thresholds are this core's one fixed contract. A
+  real register mismatch goes to the user, not into a per-draft
+  exception.
+- Keep `--brief` on every run and let it set the format. Running a
   tweet through the `prose` contract hides the character limit rather
-  than meeting it, which is the exact failure the format rules exist to
-  catch.
-- Never fabricate a proof point, statistic, or named source not present
-  in the brief or its source material.
+  than meeting it.
+- Every proof point, statistic, and named source traces to the brief or
+  its source material.
 
 ## Self-test
 
-- `scripts/check-copy/index.mjs` was actually run against the final
-  draft, with `--brief` pointing at the locked brief, and its JSON
-  output (not a paraphrase of it) is what's being reported. The
-  report's `metrics.format` matches the brief's `type:`.
-- Every error-severity violation from the last run is resolved; every
-  warning was weighed, not reflexively silenced.
-- The draft matches the brief's named register and audience.
-- No claim in the draft is untraceable to the brief or its source
-  material.
+- The JSON output of the last gate run, with `--brief`, is what is being
+  reported, and `metrics.format` matches the brief's `type:`.
+- Every error is resolved; every warning was weighed.
+- The draft matches the brief's register and audience.
