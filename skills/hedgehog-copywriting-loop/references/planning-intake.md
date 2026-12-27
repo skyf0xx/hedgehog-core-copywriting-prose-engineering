@@ -22,9 +22,9 @@ Add-ons decision on full-stack-app).
    BMAD attribution it states, then either run `bmad-forge-idea`,
    `bmad-brainstorming`, `bmad-product-brief`, `bmad-prfaq` in full,
    stopping there per that skill's "Full-shelf carve-out on
-   copywriting" (running `bmad-deep-recon` too where the piece
-   genuinely needs market/competitive/user-voice research, and never
-   running `bmad-prd` or `bmad-ux` — this core has no module axis and
+   copywriting" (running `bmad-deep-recon` too, at its place in that skill's
+   order, where the piece genuinely needs market/competitive/user-voice
+   research, and never running `bmad-prd` or `bmad-ux` — this core has no module axis and
    no UI surface for either to attach to), or — on an explicit "just
    build it" choice, for a short, low-stakes piece — the batched round
    compressed intake defines instead. Either way, archived to
